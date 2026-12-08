@@ -1,0 +1,58 @@
+{
+  "name": "@palmieri/keep",
+  "version": "0.1.2",
+  "description": "Tiny password, seed phrase and SSH key manager for the terminal, AES-256-GCM",
+  "type": "module",
+  "packageManager": "pnpm@11.9.0",
+  "bin": {
+    "keep": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "dev": "tsx src/cli.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "prepublishOnly": "pnpm typecheck && pnpm test && pnpm build"
+  },
+  "keywords": [
+    "password",
+    "password-manager",
+    "seed",
+    "bip39",
+    "ssh",
+    "aes-256-gcm",
+    "cli",
+    "terminal"
+  ],
+  "author": "Oleg Palmieri",
+  "license": "UNLICENSED",
+  "homepage": "https://github.com/plmr-tech/keep#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/plmr-tech/keep.git"
+  },
+  "bugs": {
+    "url": "https://github.com/plmr-tech/keep/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@scure/bip39": "^2.4.0",
+    "picocolors": "^1.1.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
